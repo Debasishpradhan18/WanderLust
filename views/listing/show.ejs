@@ -1,0 +1,51 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="row mt-4">
+    <div class="col-lg-8 offset-lg-2 col-md-10 offset-md-1">
+        <h3 class="mb-4">Explore Destination</h3>
+        
+        <div class="show-img-container mb-4">
+            <img
+                src="<%= listing.image %>"
+                class="show-img"
+                alt="<%= listing.title %>"
+            />
+        </div>
+
+        <div class="details-card mb-4">
+            <div class="show-title-row">
+                <h4 class="show-title-text"><%= listing.title %></h4>
+                <div class="show-price-badge">
+                    &#8377;<%= listing.price ? listing.price.toLocaleString("en-IN") : "0" %> <span style="font-size: 0.85rem; font-weight: 500; color: var(--text-secondary);">/ night</span>
+                </div>
+            </div>
+
+            <div class="show-meta-info">
+                <span class="meta-pill">
+                    <i class="fa-solid fa-location-dot text-danger"></i>
+                    <%= listing.location %>
+                </span>
+                <span class="meta-pill">
+                    <i class="fa-solid fa-earth-americas text-primary"></i>
+                    <%= listing.country %>
+                </span>
+            </div>
+
+            <hr class="my-4" style="border-color: var(--border-color);">
+
+            <h5 class="fw-bold mb-3">About this space</h5>
+            <p class="show-desc-text"><%= listing.description %></p>
+
+            <div class="d-flex gap-3 justify-content-start flex-wrap mt-4">
+                <a href="/listings/<%= listing._id %>/edit" class="btn btn-danger px-4">
+                    <i class="fa-solid fa-pen-to-square me-2"></i>Edit listing
+                </a>
+                <form method="POST" action="/listings/<%= listing._id %>?_method=DELETE" class="d-inline">
+                    <button class="btn btn-dark px-4">
+                        <i class="fa-solid fa-trash me-2"></i>Delete listing
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

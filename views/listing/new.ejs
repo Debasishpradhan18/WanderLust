@@ -1,0 +1,96 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="row mt-4">
+    <div class="col-lg-8 offset-lg-2 col-md-10 offset-md-1">
+        <h3 class="mb-4">Host a New Destination</h3>
+        
+        <div class="details-card">
+            <form method="POST" action="/listings" class="needs-validation" novalidate>
+                <div class="mb-3">
+                    <label for="title" class="form-label">Title</label>
+                    <input
+                        id="title"
+                        name="listing[title]"
+                        placeholder="e.g. Cozy Beachfront Cottage"
+                        type="text"
+                        class="form-control"
+                        required
+                    />
+                    <div class="invalid-feedback">Please provide a descriptive title.</div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="description" class="form-label">Description</label>
+                    <textarea
+                        id="description"
+                        name="listing[description]"
+                        placeholder="Tell guests about your space, amenities, and neighborhood details..."
+                        class="form-control"
+                        rows="4"
+                        required
+                    ></textarea>
+                    <div class="invalid-feedback">Please write a short description of the destination.</div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="image" class="form-label">Image Link</label>
+                    <input
+                        id="image"
+                        name="listing[image]"
+                        placeholder="Provide a direct URL to a beautiful photo (JPEG/PNG)"
+                        type="url"
+                        class="form-control"
+                    />
+                    <div class="invalid-feedback">Please enter a valid image URL.</div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="price" class="form-label">Price per Night (&#8377;)</label>
+                        <input
+                            id="price"
+                            name="listing[price]"
+                            placeholder="e.g. 3500"
+                            type="number"
+                            min="0"
+                            class="form-control"
+                            required
+                        />
+                        <div class="invalid-feedback">Please enter a valid price greater than or equal to 0.</div>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label for="country" class="form-label">Country</label>
+                        <input
+                            id="country"
+                            name="listing[country]"
+                            placeholder="e.g. India"
+                            type="text"
+                            class="form-control"
+                            required
+                        />
+                        <div class="invalid-feedback">Please enter the country.</div>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label for="location" class="form-label">Location / City</label>
+                    <input
+                        id="location"
+                        name="listing[location]"
+                        placeholder="e.g. Goa"
+                        type="text"
+                        class="form-control"
+                        required
+                    />
+                    <div class="invalid-feedback">Please provide the city or specific location.</div>
+                </div>
+
+                <div class="d-flex gap-3 justify-content-end">
+                    <a href="/listings" class="btn btn-dark">Cancel</a>
+                    <button class="btn btn-danger px-4">Create Listing</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,25 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="row mt-5">
+    <div class="col-md-8 offset-md-2 col-lg-6 offset-lg-3">
+        <div class="error-container">
+            <div class="error-card">
+                <div class="error-icon">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <h4 class="error-title">Something went wrong</h4>
+                <p class="error-msg">
+                    <%= message %>
+                </p>
+                <div class="d-flex justify-content-center gap-3 flex-wrap">
+                    <a href="/listings" class="btn btn-danger">
+                        <i class="fa-solid fa-house me-2"></i>Explore Homes
+                    </a>
+                    <button class="btn btn-dark" onclick="window.history.back()">
+                        <i class="fa-solid fa-arrow-left me-2"></i>Go Back
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
